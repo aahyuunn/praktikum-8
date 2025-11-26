@@ -2,6 +2,8 @@ const express = require('express');
 const app = express();
 const PORT = 8001;
 
+require('dotenv').config();
+
 app.use(express.json());
 
 const userRoutes = require('./routes/user.routes');
@@ -17,3 +19,6 @@ app.get('/', (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server berjalan di http://localhost:${PORT}`);
 });
+
+const authRoutes = require('./routes/auth.routes');
+app.use('/api/auth', authRoutes);

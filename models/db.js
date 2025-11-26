@@ -1,18 +1,20 @@
 const mysql = require('mysql2');
 
-const db = mysql.createConnection({
+const db = mysql.createPool({
   host: 'localhost',
-  user: 'root',        
-  password: '',        
+  user: 'root',
+  password: '',
   database: 'dbpraktikum8',
+  connectionLimit: 10
 });
 
-db.connect(err => {
-    if (err) {
-        console.error('Koneksi database gagal:', error);
-    } else {
-        console.log('Terhubung ke database MYSQL');
-    }
+db.getConnection((err, connection) => {
+  if (err) {
+    console.error("Koneksi database gagal:", err);
+  } else {
+    console.log("Terhubung ke database MYSQL");
+    connection.release();
+  }
 });
 
 module.exports = db;
