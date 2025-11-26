@@ -12,6 +12,9 @@ app.use('/api/users', userRoutes);
 const productRoutes = require('./routes/product.routes');
 app.use('/api/products', productRoutes);
 
+const authRoutes = require('./routes/auth.routes');
+app.use('/api/auth', authRoutes);
+
 app.get('/', (req, res) => {
   res.send('API Praktikum 8 aktif');
 });
@@ -19,6 +22,3 @@ app.get('/', (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server berjalan di http://localhost:${PORT}`);
 });
-
-const authRoutes = require('./routes/auth.routes');
-app.use('/api/auth', authRoutes);
